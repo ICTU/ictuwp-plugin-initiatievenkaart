@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ICTU / WP / DO - initiatievenkaart\n"
-"POT-Creation-Date: 2026-10-16 11:47+0200\n"
+"POT-Creation-Date: 2026-12-15 20:36+0100\n"
 "PO-Revision-Date: 2021-11-24 00:45+0100\n"
 "Last-Translator: Paul van Buuren <poedit@wbvb.nl>\n"
 "Language-Team: Paul van Buuren <poedit@wbvb.nl>\n"
@@ -19,6 +19,31 @@ msgstr ""
 "__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#. Plugin Name of the plugin/theme
+#: ictuwp-plugin-initiatievenkaart.php:11
+msgid "ICTU / WP / DO - initiatievenkaart"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+#: ictuwp-plugin-initiatievenkaart.php:12
+msgid "https://digitaleoverheid.nl/initiatieven-kaart-uri/"
+msgstr ""
+
+#. Description of the plugin/theme
+#: ictuwp-plugin-initiatievenkaart.php:13
+msgid "Toont LED initiatieven op een kaart"
+msgstr ""
+
+#. Author of the plugin/theme
+#: ictuwp-plugin-initiatievenkaart.php:15
+msgid "Thijs Brentjens"
+msgstr ""
+
+#. Author URI of the plugin/theme
+#: ictuwp-plugin-initiatievenkaart.php:16
+msgid "https://brentjensgeoict.nl"
+msgstr ""
 
 #: ictuwp-plugin-initiatievenkaart.php:148
 #: ictuwp-plugin-initiatievenkaart.php:150
@@ -205,7 +230,7 @@ msgctxt "taxonomy"
 msgid "Jaar toekenning"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:230 includes/filter-functions.php:377
+#: ictuwp-plugin-initiatievenkaart.php:230 includes/filter-functions.php:376
 msgctxt "taxonomy singular name"
 msgid "Jaar toekenning"
 msgstr ""
@@ -250,93 +275,93 @@ msgctxt "taxonomy"
 msgid "New jaar Name"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:515
+#: ictuwp-plugin-initiatievenkaart.php:519
 msgctxt "customizer menu"
 msgid "Kaart innovatiebudget"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:517
+#: ictuwp-plugin-initiatievenkaart.php:521
 msgctxt "customizer menu"
 msgid "Instellingen voor de pagina met lijst van innovatieprojecten."
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:529
+#: ictuwp-plugin-initiatievenkaart.php:533
 msgctxt "customizer menu"
 msgid "Tekst vóór de innovatieprojecten-kaart"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:530
+#: ictuwp-plugin-initiatievenkaart.php:534
 msgctxt "customizer menu"
 msgid "Tekst die <em>direct voor</em> de innovatieprojecten-kaart staat"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:540
+#: ictuwp-plugin-initiatievenkaart.php:544
 msgctxt "customizer menu"
 msgid "Tekst ná de innovatieprojecten-kaart"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:541
+#: ictuwp-plugin-initiatievenkaart.php:545
 msgctxt "customizer menu"
 msgid "Tekst die <em>direct na</em> de data-initiatiefkaart staat"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:552
+#: ictuwp-plugin-initiatievenkaart.php:556
 msgctxt "customizer menu"
 msgid "Pagina met alle innovatie-projecten"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:553
+#: ictuwp-plugin-initiatievenkaart.php:557
 msgctxt "customizer menu"
 msgid ""
 "In het kruimelpad en in de URL voor een innovatie-project zal deze pagina "
 "terugkomen."
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:652
+#: ictuwp-plugin-initiatievenkaart.php:656
 msgctxt "Archive initiatieven"
 msgid "Innovatieprojecten"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:698 includes/filter-functions.php:254
-#: includes/filter-functions.php:418 includes/filter-functions.php:438
+#: ictuwp-plugin-initiatievenkaart.php:702 includes/filter-functions.php:253
+#: includes/filter-functions.php:416 includes/filter-functions.php:436
 #, php-format
 msgctxt "filter by year"
 msgid "uit %s"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:700 includes/filter-functions.php:260
-#: includes/filter-functions.php:425 includes/filter-functions.php:444
+#: ictuwp-plugin-initiatievenkaart.php:704 includes/filter-functions.php:259
+#: includes/filter-functions.php:423 includes/filter-functions.php:442
 #, php-format
 msgctxt "filter by other than year"
 msgid "voor '%s'"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:714
+#: ictuwp-plugin-initiatievenkaart.php:718
 #, php-format
 msgid "1 innovatieproject voor %s"
 msgid_plural "Alle innovatieprojecten %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ictuwp-plugin-initiatievenkaart.php:718
+#: ictuwp-plugin-initiatievenkaart.php:722
 #, php-format
 msgctxt "Geen innovatieprojecten"
 msgid "Geen innovatieprojecten gevonden voor %s"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:755
+#: ictuwp-plugin-initiatievenkaart.php:759
 msgid "Andere organisaties"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:758
+#: ictuwp-plugin-initiatievenkaart.php:762
 msgid "Andere jaren"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:761
+#: ictuwp-plugin-initiatievenkaart.php:765
 msgid "Type organisaties"
 msgstr ""
 
-#: ictuwp-plugin-initiatievenkaart.php:763
+#: ictuwp-plugin-initiatievenkaart.php:767
 msgid "Jaren"
 msgstr ""
 
@@ -345,107 +370,117 @@ msgctxt "naam template"
 msgid "Innovatiebudget-pagina"
 msgstr ""
 
-#: includes/filter-functions.php:370
+#: includes/filter-functions.php:369
 msgctxt "taxonomy singular name"
 msgid "Filter innovatieprojecten"
 msgstr ""
 
-#: includes/filter-functions.php:377
+#: includes/filter-functions.php:376
 msgctxt "default jaren"
 msgid "-- alle jaren"
 msgstr ""
 
-#: includes/filter-functions.php:383
+#: includes/filter-functions.php:382
 msgid "Onderwerpen"
 msgstr ""
 
-#: includes/filter-functions.php:383
+#: includes/filter-functions.php:382
 msgctxt "default onderwerpen"
 msgid "-- alle onderwerpen"
 msgstr ""
 
-#: includes/filter-functions.php:398
+#: includes/filter-functions.php:387
+msgctxt "options show map"
+msgid "Nee, toon als lijst"
+msgstr ""
+
+#: includes/filter-functions.php:388
+msgctxt "options show map"
+msgid "Ja, toon op kaart"
+msgstr ""
+
+#: includes/filter-functions.php:397
 msgid "Filter"
 msgstr ""
 
-#: includes/filter-functions.php:407
+#: includes/filter-functions.php:406
 msgctxt "searchform filter"
 msgid "Verwijder filters"
 msgstr ""
 
-#: includes/filter-functions.php:409
+#: includes/filter-functions.php:408
 msgctxt "searchform filter"
 msgid "Verwijder filter"
 msgstr ""
 
-#: includes/filter-functions.php:416 includes/filter-functions.php:422
+#: includes/filter-functions.php:414 includes/filter-functions.php:420
 #, php-format
 msgctxt "Search - no results"
 msgid " %s "
 msgstr ""
 
-#: includes/filter-functions.php:429
+#: includes/filter-functions.php:427
 #, php-format
 msgctxt "filter by year"
 msgid "en '%s'"
 msgstr ""
 
-#: includes/filter-functions.php:430 includes/filter-functions.php:439
+#: includes/filter-functions.php:428 includes/filter-functions.php:437
 #, php-format
 msgctxt "filter by year and dossier"
 msgid "%s %s"
 msgstr ""
 
-#: includes/filter-functions.php:459
+#: includes/filter-functions.php:457
 msgctxt "Geen project gevonden"
 msgid "Geen"
 msgstr ""
 
-#: includes/filter-functions.php:461
+#: includes/filter-functions.php:459
 #, php-format
 msgid "%s innovatieproject %s"
 msgid_plural "%s innovatieprojecten %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/filter-functions.php:482
+#: includes/filter-functions.php:484
 msgctxt "led_write_innovatieprojecten_list"
 msgid ""
 "Geen innovatieprojecten gevonden. Probeer een filter weg te halen om te "
 "zien of er dan wel projecten gevonden worden."
 msgstr ""
 
-#: templates/single-innovatieproject.php:87
+#: templates/single-innovatieproject.php:86
 msgctxt "Label type organisatie"
 msgid "Jaar"
 msgstr ""
 
-#: templates/single-innovatieproject.php:98
+#: templates/single-innovatieproject.php:105
 msgctxt "Label type organisatie"
 msgid "Jaren"
 msgstr ""
 
-#: templates/single-innovatieproject.php:139
+#: templates/single-innovatieproject.php:146
 msgctxt "Label type dossiers"
 msgid "Onderwerpen"
 msgstr ""
 
-#: templates/single-innovatieproject.php:151
+#: templates/single-innovatieproject.php:158
 msgctxt "Label type organisatie"
 msgid "Regievoerder"
 msgstr ""
 
-#: templates/single-innovatieproject.php:157
+#: templates/single-innovatieproject.php:164
 msgctxt "Label type organisatie"
 msgid "Partners"
 msgstr ""
 
-#: templates/single-innovatieproject.php:163
+#: templates/single-innovatieproject.php:170
 msgctxt "Label type organisatie"
 msgid "Type organisatie"
 msgstr ""
 
-#: templates/single-innovatieproject.php:202
+#: templates/single-innovatieproject.php:209
 msgctxt "Single initiatief"
 msgid "Adres"
 msgstr ""

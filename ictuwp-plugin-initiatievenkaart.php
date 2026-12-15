@@ -458,20 +458,24 @@ function led_get_list_item_archive( $postobject, $initiatieficons = array(), $se
 		endif;
 
 		$return .= sprintf( "\n\n" . '<li class="map-item" data-latitude="%s" data-longitude="%s" data-map-item-type="%s" data-map-item-plaats="%s" data-map-item-naam="%s">', $bestLatitude, $bestLongitude, join( " ", $classes ), $plaatsnaam, $title );
+		$return .= "<article>";
 		$return .= sprintf( "\n" . '<h2><a href="%s">%s</a></h2>', $permalink, $title );
-		$return .= sprintf( "\n" . '<div class="meta">%s</div>', $meta_data );
+		$return .= sprintf( "\n" . '<p class="meta">%s</p>', $meta_data );
 
 		// iets van een samenvatting, beschrijving tonen hier
 		$return .= sprintf( '<p>%s</p>', wp_strip_all_tags( get_the_excerpt() ) );
+		$return .= "\n</article>";
 		$return .= "\n</li>";
 	} else {
 		// geen locationField , wel een list item toevoegen, maar zonder de data attributen voor locatie?
 		// nog bepalen wat te doen, obv daarvan evt refactoren met code hierboven
 		$return .= $locationField;
 		$return .= sprintf( '<li class="map-item no-location" data-map-item-type="%s">', join( " ", $classes ) );
+		$return .= "<article>";
 		$return .= sprintf( '<h2><a href="%s">%s</a></h2>', $permalink, $title );
 		$return .= sprintf( '<p>%s</p>', wp_strip_all_tags( get_the_excerpt() ) );
-		$return .= '</li>';
+		$return .= "\n</article>";
+		$return .= "\n</li>";
 	}
 
 	return $return;
