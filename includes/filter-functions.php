@@ -370,15 +370,16 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 	$return .= '<summary>' . _x( 'Filter innovatieprojecten', 'taxonomy singular name', 'initiatieven-kaart' ) . '</summary>';
 	$return .= '<form class="filter-form search-form" method="get" action="' . $action . '">';
 
+	if ( $list_of_all_dossiers) {
+		$return .= innovatieprojecten_form_object_select( 'filter_by_dossier', __( 'Onderwerpen', 'initiatieven-kaart' ), $list_of_all_dossiers, $filter_by_dossier, _x( '-- alle onderwerpen', 'default onderwerpen', 'initiatieven-kaart' ), true ); // phpcs:ignore
+	}
+
 	if ( ! is_tax( CT_PROJECTJAAR ) ) {
 		// we are NOT on an archive for CT_PROJECTJAAR, so do display the year filter
 		$return .= innovatieprojecten_form_object_select( 'filter_by_year', esc_html_x( 'Jaar toekenning', 'taxonomy singular name', 'initiatieven-kaart' ), $list_of_all_years, $filter_by_year, _x( '-- alle jaren', 'default jaren', 'initiatieven-kaart' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput
 	} else {
 		// this an archive for CT_PROJECTJAAR, we do not use a filter for years
 		$filter_by_year = array();
-	}
-	if ( $list_of_all_dossiers) {
-		$return .= innovatieprojecten_form_object_select( 'filter_by_dossier', __( 'Onderwerpen', 'initiatieven-kaart' ), $list_of_all_dossiers, $filter_by_dossier, _x( '-- alle onderwerpen', 'default onderwerpen', 'initiatieven-kaart' ), true ); // phpcs:ignore
 	}
 
 	$options = array(
@@ -392,7 +393,7 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 	$return .= '</div>'; // .row
 
 	$return .= '<div id="filter_innovatieprojecten__submit" class="row">'; // .row
-	$return .= '<button type="submit" class="button secondary" id="filter_innovatieprojecten_types_submit">' . __( 'Filter', 'initiatieven-kaart' ) . '</button>';
+	$return .= '<button type="submit" class="button primary" id="filter_innovatieprojecten_types_submit">' . __( 'Filter', 'initiatieven-kaart' ) . '</button>';
 	$return .= '</div>'; // .row
 	$return .= '</div>'; // .column
 
@@ -460,12 +461,14 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 
 		$return .= led_initiatieven_list_before( true );
 
+
 		if ( $show_map === QUERYVAR_SHOW_MAP_TRUE ) {
 			$return .= '<ul id="map-items" class="map-items">';
+			$list_end = '</ul>';
 		} else {
-//			$return .= '<ul class="map-items">';
 			$return .= '<div class="block no-top">';
 			$return .= '<ol class="searchresults-list map-items">';
+			$list_end = '</ol></div>';
 
 		}
 
@@ -475,8 +478,7 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 
 		endwhile;
 
-		$return .= '</ul>'; // .searchresults-list.map-items
-		$return .= '</div>'; // .block.no-top
+		$return .= $list_end; // .block.no-top
 
 	} else {
 		$return .= '<p>' . _x( 'Geen innovatieprojecten gevonden. Probeer een filter weg te halen om te zien of er dan wel projecten gevonden worden.', 'led_write_innovatieprojecten_list', 'initiatieven-kaart' ) . '</p>';
