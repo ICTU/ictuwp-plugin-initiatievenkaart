@@ -176,8 +176,8 @@ function innovatieprojecten_form_object_radiobutton( $fieldset_name, $name, $opt
 function innovatieprojecten_form_object_select( $id, $label, $terms, $current, $alles_label, $doreturn = false ) {
 
 	$return = '';
-	$return .= '<div class="row">';
-	$return .= '        <label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+	$return .= '    <label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+	$return .= '	<div class="row">';
 	$return .= '        <select name="' . esc_attr( $id ) . '" id="' . esc_attr( $id ) . '">';
 	$return .= '            <option value="' . FILTER_ALL . '">' . esc_html( $alles_label ) . '</option>';
 	foreach ( $terms as $term ) :
@@ -191,7 +191,7 @@ function innovatieprojecten_form_object_select( $id, $label, $terms, $current, $
 		$return .= '               </option>';
 	endforeach;
 	$return .= '        </select>';
-	$return .= ' </div >';
+	$return .= '	</div >';
 
 	if ( $doreturn ) {
 		return $return;
@@ -304,7 +304,7 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 	if ( FILTER_ALL === $filter_by_year ) {
 		$filter_by_year = array();
 	} elseif ( FILTER_NOREQUEST === $filter_by_year ) {
-		$filter_by_year = $recent_year;
+		$filter_by_year = array();
 	}
 	if ( FILTER_ALL === $filter_by_dossier ) {
 		$filter_by_dossier = '';
@@ -365,11 +365,13 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 	) ) );
 
 
-	$return .= '<details id="filter_innovatieprojecten"' . $open . '>';
+	$return .= '<details class="form-filterresults" id="filter_innovatieprojecten"' . $open . '>';
 	$return .= '<summary>' . _x( 'Filter innovatieprojecten', 'taxonomy singular name', 'initiatieven-kaart' ) . '</summary>';
-	$return .= '<form class="filter-form" method="get" action="' . $action . '">';
-	$return .= '<fieldset>';
-	$return .= '<legend>' . esc_html( 'Filter innovatieprojecten', 'initiatieven-kaart' ) . '</legend>';
+	$return .= '<form class="filter-form search-form" method="get" action="' . $action . '">';
+
+	if ( $list_of_all_dossiers) {
+		$return .= innovatieprojecten_form_object_select( 'filter_by_dossier', __( 'Onderwerpen', 'initiatieven-kaart' ), $list_of_all_dossiers, $filter_by_dossier, _x( '-- alle onderwerpen', 'default onderwerpen', 'initiatieven-kaart' ), true ); // phpcs:ignore
+	}
 
 	if ( ! is_tax( CT_PROJECTJAAR ) ) {
 		// we are NOT on an archive for CT_PROJECTJAAR, so do display the year filter
@@ -378,23 +380,19 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 		// this an archive for CT_PROJECTJAAR, we do not use a filter for years
 		$filter_by_year = array();
 	}
-	if ( $list_of_all_dossiers) {
-		$return .= innovatieprojecten_form_object_select( 'filter_by_dossier', __( 'Onderwerpen', 'initiatieven-kaart' ), $list_of_all_dossiers, $filter_by_dossier, _x( '-- alle onderwerpen', 'default onderwerpen', 'initiatieven-kaart' ), true ); // phpcs:ignore
-	}
-	$return .= '</fieldset>';
 
 	$options = array(
-		QUERYVAR_SHOW_MAP_TRUE  => "Ja, toon kaart",
-		QUERYVAR_SHOW_MAP_FALSE => "Nee, toon lijst",
+		QUERYVAR_SHOW_MAP_FALSE  => _x( "Nee, toon als lijst", 'options show map', 'initiatieven-kaart' ),
+		QUERYVAR_SHOW_MAP_TRUE  => _x( "Ja, toon op kaart", 'options show map', 'initiatieven-kaart' )
 	);
 
 	$return .= '<div id="filter_innovatieprojecten__map_submit" class="column">'; // .column
 	$return .= '<div id="filter_innovatieprojecten__map" class="row">'; // .row
-	$return .= innovatieprojecten_form_object_radiobutton( 'Toon kaart', QUERYVAR_SHOW_MAP, $options, $show_map, true ); // phpcs:ignore
+	$return .= innovatieprojecten_form_object_radiobutton( 'Toon kaart?', QUERYVAR_SHOW_MAP, $options, $show_map, true ); // phpcs:ignore
 	$return .= '</div>'; // .row
 
 	$return .= '<div id="filter_innovatieprojecten__submit" class="row">'; // .row
-	$return .= '<button type="submit" id="filter_innovatieprojecten_types_submit">' . __( 'Filter', 'initiatieven-kaart' ) . '</button>';
+	$return .= '<button type="submit" class="button primary" id="filter_innovatieprojecten_types_submit">' . __( 'Filter', 'initiatieven-kaart' ) . '</button>';
 	$return .= '</div>'; // .row
 	$return .= '</div>'; // .column
 
@@ -408,18 +406,17 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 			$filderedby_title = _x( 'Verwijder filter', 'searchform filter', 'wp-rijkshuisstijl' );
 		}
 
-
 		$return .= '<p id="filderedby_title">' . $filderedby_title . '</p>';
 		$return .= '<ul aria-describedby="filderedby_title" id="filderedby_items">'; // .row
 		if ( $filter_by_year && ( ! is_tax( CT_PROJECTJAAR ) ) ) {
 			$aria_label   = sprintf( _x( $filderedby_title . " %s ", 'Search - no results', 'wp-rijkshuisstijl' ), $filter_by_year['label'] );
-			$return       .= '<li><button aria-label="' . $aria_label . '" name="remove_filter_by_year" value="' . $filter_by_year['ID'] . '" class="remove">' . $filter_by_year['label'] . ' <span aria-hidden="true">&times;</span></button></li>';
+			$return       .= '<li><button aria-label="' . $aria_label . '" name="remove_filter_by_year" value="' . $filter_by_year['ID'] . '" class="button remove">' . $filter_by_year['label'] . ' <span aria-hidden="true">&times;</span></button></li>';
 			$filter_label = sprintf( _x( 'uit %s', "filter by year", 'initiatieven-kaart' ), $filter_by_year['label'] );
 		}
 		if ( $filter_by_dossier ) {
 			$truncated_label = $filter_by_dossier['label'];
 			$aria_label      = sprintf( _x( $filderedby_title . " %s ", 'Search - no results', 'wp-rijkshuisstijl' ), $truncated_label );
-			$return          .= '<li><button aria-label="' . $aria_label . '" name="remove_filter_by_dossier" value="' . $filter_by_dossier['ID'] . '" class="remove">' . $filter_by_dossier['label'] . ' <span aria-hidden="true">&times;</span></button></li>';
+			$return          .= '<li><button aria-label="' . $aria_label . '" name="remove_filter_by_dossier" value="' . $filter_by_dossier['ID'] . '" class="button remove ">' . $filter_by_dossier['label'] . ' <span aria-hidden="true">&times;</span></button></li>';
 
 			$dossier_label = sprintf( _x( 'voor \'%s\'', "filter by other than year", 'initiatieven-kaart' ), $filter_by_dossier['label'] );
 
@@ -463,10 +460,15 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 
 		$return .= led_initiatieven_list_before( true );
 
+
 		if ( $show_map === QUERYVAR_SHOW_MAP_TRUE ) {
 			$return .= '<ul id="map-items" class="map-items">';
+			$list_end = '</ul>';
 		} else {
-			$return .= '<ul class="map-items">';
+			$return .= '<div class="block no-top">';
+			$return .= '<ol class="searchresults-list map-items">';
+			$list_end = '</ol></div>';
+
 		}
 
 		while ( $contentblockpostscount->have_posts() ) : $contentblockpostscount->the_post();
@@ -475,7 +477,7 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 
 		endwhile;
 
-		$return .= '</ul>';
+		$return .= $list_end; // .block.no-top
 
 	} else {
 		$return .= '<p>' . _x( 'Geen innovatieprojecten gevonden. Probeer een filter weg te halen om te zien of er dan wel projecten gevonden worden.', 'led_write_innovatieprojecten_list', 'initiatieven-kaart' ) . '</p>';

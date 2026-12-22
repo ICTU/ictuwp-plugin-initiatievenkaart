@@ -134,4 +134,4 @@ Dit doe je via de Customizer, als je admin-rechten hebt op je website, via:
 Kies uit de dropdown-lijst de pagina waarop alle initatieven staan.
 
 ## Current version:
-* 2.0.2.a - Small bugfixes and improvements.
+* 2.0.2 - Revised filter form.

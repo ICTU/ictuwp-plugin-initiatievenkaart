@@ -73,7 +73,7 @@ function led_project_single_info( $doreturn = false ) {
     $regievoerder          = get_field( 'innovatieproject_regievoerder' );
     $partners              = get_field( 'innovatieproject_partners' );
     $plaatsnaam            = get_field( 'locatie_plaatsnaam' );
-    $counter               = 0;
+
 
     if ( $organisatietype && ! is_wp_error( $organisatietype ) ) :
         // check in welk initiatieftype dit initiatieftype zit
@@ -81,20 +81,14 @@ function led_project_single_info( $doreturn = false ) {
         // NB op dit moment is het praktisch mogelijk om een initiatief aan
         // MEERDERE initiatieftypes te hangen
 
+        $classes               = array();
         $organisatietype_items = '';
         $jaren_items           = '';
+        $dossiers              = '';
         $jaren_label           = _x( 'Jaar', 'Label type organisatie', 'initiatieven-kaart' );
 
         foreach ( $organisatietype as $term ) {
-            $counter ++;
-            $kommaatje = ', ';
-            $label     = strtolower( $term->name );
-            if ( $counter === count( $organisatietype ) ) {
-                $kommaatje = '.';
-            } elseif ( $counter === 1 ) {
-                $label = $term->name;
-            }
-            $organisatietype_items .= '<dd class="' . $term->slug . '">' . $label . $kommaatje . '</dd>';
+            $organisatietype_items .= '<dd class="' . $term->slug . '">' . $term->name . '</dd>';
         }
 
         // bepalen aan welke provincie(s) dit initiatief hangt
