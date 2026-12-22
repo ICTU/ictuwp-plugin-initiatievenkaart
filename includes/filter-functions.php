@@ -305,7 +305,7 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 	if ( FILTER_ALL === $filter_by_year ) {
 		$filter_by_year = array();
 	} elseif ( FILTER_NOREQUEST === $filter_by_year ) {
-		$filter_by_year = $recent_year;
+		$filter_by_year = array();
 	}
 	if ( FILTER_ALL === $filter_by_dossier ) {
 		$filter_by_dossier = '';
