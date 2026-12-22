@@ -31,8 +31,6 @@
   </component>
   <component name="PhpWorkspaceProjectConfiguration">
     <include_path>
-      <path value="$USER_HOME$/Sites/localhost/digitaleoverheid.test/httpdocs/wp-includes" />
-      <path value="$USER_HOME$/Sites/localhost/digitaleoverheid.test/httpdocs/wp-admin" />
       <path value="$USER_HOME$/Sites/localhost/digitaleoverheid.test/httpdocs/wp-admin" />
       <path value="$USER_HOME$/Sites/localhost/digitaleoverheid.test/httpdocs/wp-includes" />
     </include_path>
@@ -82,8 +80,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PS-253.33813.36" />
-        <option value="bundled-php-predefined-a98d8de5180a-0e0d91225499-com.jetbrains.php.sharedIndexes-PS-253.33813.36" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PS-253.30387.85" />
+        <option value="bundled-php-predefined-a98d8de5180a-0e0d91225499-com.jetbrains.php.sharedIndexes-PS-253.30387.85" />
       </set>
     </attachedChunks>
   </component>
@@ -138,18 +136,11 @@
       <workItem from="1762425401550" duration="1966000" />
       <workItem from="1762504992177" duration="1792000" />
       <workItem from="1777460654110" duration="1439000" />
-      <workItem from="1797364369760" duration="3394000" />
-      <workItem from="1797844494033" duration="465000" />
-      <workItem from="1797850355620" duration="793000" />
-      <workItem from="1797853845726" duration="17698000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="WordPressConfiguration" enabled="true">
-    <wordpressPath>$USER_HOME$/Sites/localhost/digitaleoverheid.test/httpdocs</wordpressPath>
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
