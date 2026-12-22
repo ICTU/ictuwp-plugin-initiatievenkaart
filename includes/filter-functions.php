@@ -210,7 +210,6 @@ function led_write_innovatieprojecten_list( $doreturn = false ) {
 	$return               = '';
 	$initiatieficons      = led_get_initiatieficons();
 	$filter_label         = '';
-//	$list_of_all_years    = initiatievenkaart_projects_get_terms( CT_PROJECTJAAR );
 	$list_of_all_years    = initiatievenkaart_terms_for_post_type( CT_PROJECTJAAR , CPT_INNOVATIEPROJECT );
 	$list_of_all_dossiers = initiatievenkaart_terms_for_post_type( RHSWP_CT_DOSSIER, CPT_INNOVATIEPROJECT );
 
